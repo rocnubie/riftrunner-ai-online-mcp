@@ -2,6 +2,7 @@
 
 > Riftrunner AI - AI-Powered RPG Adventures
 
+[![MCP Badge](https://lobehub.com/badge/mcp/rocnubie-riftrunner-ai-online-mcp)](https://lobehub.com/mcp/rocnubie-riftrunner-ai-online-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Zero Config](https://img.shields.io/badge/setup-zero--config-7c3aed)](#installation)
 [![Stdio Transport](https://img.shields.io/badge/transport-stdio-6e6e6e)](https://modelcontextprotocol.io/specification)
@@ -61,19 +62,33 @@ _Input:_ no parameters. _Returns:_ text/markdown.
 - `site://riftrunner-ai-online/faq` — Short FAQ generated from public site metadata.
 - `site://riftrunner-ai-online/links` — Canonical URLs to share with users.
 
+## Prompts
+
+### `tell_me_about_riftrunner_ai_online`
+Summarize what the site is, who it's for, and how it works. — Riftrunner AI
+
+### `start_chat_session_riftrunner_ai_online`
+Open a chat-evaluation session against the site's models, with sensible defaults. — Riftrunner AI
+
 ## Installation
 
-Clone the repository and point your MCP client at the local entry point.
+### Install via Smithery
 
 ```bash
-git clone https://github.com/<your-account>/riftrunner-ai-online-mcp.git
+npx -y @smithery/cli install riftrunner-ai-online-mcp --client claude
+```
+
+(Replace `claude` with `cursor`, `windsurf`, or `continue` for those clients.)
+
+### Install from source
+
+```bash
+git clone https://github.com/rocnubie/riftrunner-ai-online-mcp.git
 cd riftrunner-ai-online-mcp
 pnpm install
 ```
 
-### Claude Desktop
-
-Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+Then add to your MCP client config (`claude_desktop_config.json` for Claude Desktop, `mcp.json` for Cursor / Windsurf / Continue):
 
 ```json
 {
@@ -87,10 +102,6 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
   }
 }
 ```
-
-### Cursor / Windsurf / Continue
-
-Use the same `mcpServers` block in your client's MCP configuration file.
 
 ### Debug with MCP Inspector
 
@@ -109,7 +120,6 @@ npx @modelcontextprotocol/inspector node src/index.mjs
 ```bash
 pnpm install
 pnpm start                 # run the server over stdio
-pnpm test                  # run the package tests
 ```
 
 ## License

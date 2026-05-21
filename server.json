@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rocnubie/riftrunner-ai-online-mcp",
+  "title": "Riftrunner AI MCP",
+  "description": "Riftrunner AI is an AI-driven role-playing game experience where each story branch is generated on",
+  "version": "0.1.0",
+  "websiteUrl": "https://riftrunnerai.online",
+  "repository": {
+    "url": "https://github.com/rocnubie/riftrunner-ai-online-mcp",
+    "source": "github"
+  }
+}
